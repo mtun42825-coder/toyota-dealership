@@ -1,0 +1,235 @@
+{% extends 'base.html' %}{% block title %}Browse Toyota cars |
+{{ site_settings.business_name }}{% endblock %}{% block meta_description %}Search Toyota vehicles by model,
+price, year, condition and more.{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">The collection</span>
+    <h1>Find your next Toyota.</h1>
+    <p>Search our current selection and find the one that feels right.</p>
+  </div>
+</section>
+<section class="section-pad inventory-section">
+  <div class="container-xl">
+    <form method="get" class="filter-panel">
+      <div class="filter-top">
+        <div>
+          <span class="eyebrow">Make it yours</span>
+          <h2>Search inventory</h2>
+        </div>
+        <a href="{% url 'vehicles:inventory' %}" class="clear-link"
+          >Clear all filters <i class="bi bi-arrow-counterclockwise"></i
+        ></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-lg-4">
+          <label for="q">Keyword</label
+          ><input
+            id="q"
+            type="search"
+            name="q"
+            value="{{ request.GET.q }}"
+            placeholder="Try ‘RAV4’ or ‘hybrid’"
+          />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="model">Model</label
+          ><select id="model" name="model">
+            <option value="">All models</option>
+            {% for model in models %}
+            <option
+              value="{{ model }}"
+              {% if request.GET.model == model %}selected{% endif %}
+            >
+              {{ model }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="condition">Condition</label
+          ><select id="condition" name="condition">
+            <option value="">Any</option>
+            {% for value,label in conditions %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.condition == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="year">Year</label
+          ><input
+            id="year"
+            name="year"
+            type="number"
+            min="1980"
+            max="2100"
+            value="{{ request.GET.year }}"
+            placeholder="Any year"
+          />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="availability">Availability</label
+          ><select id="availability" name="availability">
+            <option value="">Any</option>
+            {% for value,label in availability_choices %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.availability == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="price_min">Min price ({{ site_settings.currency_code }})</label
+          ><input
+            id="price_min"
+            name="price_min"
+            type="number"
+            min="0"
+            value="{{ request.GET.price_min }}"
+            placeholder="No minimum"
+          />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="price_max">Max price ({{ site_settings.currency_code }})</label
+          ><input
+            id="price_max"
+            name="price_max"
+            type="number"
+            min="0"
+            value="{{ request.GET.price_max }}"
+            placeholder="No maximum"
+          />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="body_type">Body type</label
+          ><select id="body_type" name="body_type">
+            <option value="">Any body</option>
+            {% for value,label in body_types %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.body_type == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="fuel_type">Fuel</label
+          ><select id="fuel_type" name="fuel_type">
+            <option value="">Any fuel</option>
+            {% for value,label in fuel_types %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.fuel_type == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="transmission">Transmission</label
+          ><select id="transmission" name="transmission">
+            <option value="">Any</option>
+            {% for value,label in transmissions %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.transmission == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="mileage_max">Max mileage (km)</label
+          ><input
+            id="mileage_max"
+            name="mileage_max"
+            type="number"
+            min="0"
+            value="{{ request.GET.mileage_max }}"
+            placeholder="Any mileage"
+          />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label for="color">Color</label
+          ><input id="color" name="color" value="{{ request.GET.color }}" placeholder="Any color" />
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+          <button class="btn btn-red px-4" type="submit">
+            Search cars <i class="bi bi-search ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+    <div class="inventory-heading">
+      <p><strong>{{ result_count }}</strong> vehicle{{ result_count|pluralize }} found</p>
+      <form method="get" class="sort-form">
+        {% for key,value in request.GET.items %}{% if key != 'sort' and key != 'page' %}<input
+          type="hidden"
+          name="{{ key }}"
+          value="{{ value }}"
+        />{% endif %}{% endfor %}<label for="sort">Sort by</label
+        ><select id="sort" name="sort" onchange="this.form.submit()">
+          <option value="newest" {% if sort == 'newest' %}selected{% endif %}>
+            Newest
+          </option>
+          <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>
+            Price: low to high
+          </option>
+          <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>
+            Price: high to low
+          </option>
+          <option value="mileage" {% if sort == 'mileage' %}selected{% endif %}>
+            Mileage
+          </option></select
+        ><noscript><button class="btn btn-sm btn-dark">Sort</button></noscript>
+      </form>
+    </div>
+    <div class="row g-4">
+      {% for vehicle in vehicles %}
+      <div class="col-md-6 col-lg-4">{% include 'vehicles/_card.html' with vehicle=vehicle %}</div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-state">
+          <i class="bi bi-search"></i>
+          <h3>No cars found</h3>
+          <p>Try widening your filters or clearing your search.</p>
+          <a class="btn btn-dark" href="{% url 'vehicles:inventory' %}">Clear filters</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination-wrap" aria-label="Inventory pages">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}"
+            >Previous</a
+          >
+        </li>
+        {% endif %}
+        <li class="page-item disabled">
+          <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        </li>
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

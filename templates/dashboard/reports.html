@@ -1,0 +1,75 @@
+{% extends 'base.html' %}{% block title %}Reports |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="dashboard-page">
+  <div class="container-xl">
+    <div class="dashboard-title">
+      <div>
+        <span class="eyebrow">Staff workspace</span>
+        <h1>Reports</h1>
+        <p>Live summaries and spreadsheet-ready exports.</p>
+      </div>
+      <a href="{% url 'dashboard:index' %}" class="btn btn-outline-dark">Back to overview</a>
+    </div>
+    <div class="content-panel mb-4">
+      <span class="eyebrow">Inventory status</span>
+      <h2>Sales status summary</h2>
+      <div class="row g-3 mt-1">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-car-front"></i><span>Total vehicles</span
+            ><strong>{{ totals.vehicles }}</strong>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-check-circle"></i><span>Available</span
+            ><strong>{{ totals.available }}</strong>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-clock"></i><span>Reserved</span><strong>{{ totals.reserved }}</strong>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-cash-coin"></i><span>Sold</span><strong>{{ totals.sold }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="content-panel report-card">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          <h2>Vehicle inventory</h2>
+          <p>{{ totals.vehicles }} vehicle records, including availability, price and mileage.</p>
+          <a class="btn btn-dark" href="?export=vehicles"
+            >Download CSV <i class="bi bi-download ms-2"></i
+          ></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="content-panel report-card">
+          <i class="bi bi-calendar2-week"></i>
+          <h2>Test-drive bookings</h2>
+          <p>{{ totals.bookings }} total requests · {{ totals.pending_bookings }} pending.</p>
+          <a class="btn btn-dark" href="?export=bookings"
+            >Download CSV <i class="bi bi-download ms-2"></i
+          ></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="content-panel report-card">
+          <i class="bi bi-chat-square-text"></i>
+          <h2>Customer inquiries</h2>
+          <p>{{ totals.inquiries }} total messages · {{ totals.new_inquiries }} new.</p>
+          <a class="btn btn-dark" href="?export=inquiries"
+            >Download CSV <i class="bi bi-download ms-2"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}Saved cars |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Your shortlist</span>
+    <h1>Saved vehicles.</h1>
+    <p>Keep the cars you love close at hand.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="row g-4">
+      {% for vehicle in vehicles %}
+      <div class="col-md-6 col-lg-4">{% include 'vehicles/_card.html' with vehicle=vehicle %}</div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-state">
+          <i class="bi bi-heart"></i>
+          <h2>No saved cars yet</h2>
+          <p>Tap the heart on a vehicle to add it to your shortlist.</p>
+          <a href="{% url 'vehicles:inventory' %}" class="btn btn-red">Browse inventory</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

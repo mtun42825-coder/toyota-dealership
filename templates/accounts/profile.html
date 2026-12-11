@@ -1,0 +1,112 @@
+{% extends 'base.html' %}{% block title %}My account |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Your account</span>
+    <h1>Hello, {{ request.user.first_name|default:request.user.username }}.</h1>
+    <p>Manage your details and keep track of your dealership conversations.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="profile-summary row g-3 mb-5">
+      <div class="col-md-4">
+        <a href="{% url 'vehicles:favorites' %}" class="summary-tile"
+          ><i class="bi bi-heart"></i><strong>{{ favorites_count }}</strong
+          ><span>Saved cars</span></a
+        >
+      </div>
+      <div class="col-md-4">
+        <div class="summary-tile">
+          <i class="bi bi-calendar-check"></i><strong>{{ bookings|length }}</strong
+          ><span>Recent test drives</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-tile">
+          <i class="bi bi-chat-left-text"></i><strong>{{ inquiries|length }}</strong
+          ><span>Recent enquiries</span>
+        </div>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="content-panel">
+          <span class="eyebrow">Your details</span>
+          <h2>Profile</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <h3 class="form-subheading">Name and email</h3>
+            {% for field in user_form %}
+            <div class="form-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label
+              >{{ field }}{% for error in field.errors %}<small class="field-error"
+                >{{ error }}</small
+              >{% endfor %}
+            </div>
+            {% endfor %}
+            <h3 class="form-subheading mt-4">Preferences</h3>
+            {% for field in profile_form %}
+            <div class="form-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label
+              >{{ field }}{% for error in field.errors %}<small class="field-error"
+                >{{ error }}</small
+              >{% endfor %}
+            </div>
+            {% endfor %}<button class="btn btn-red mt-3">Save changes</button>
+          </form>
+          <hr />
+          <a href="{% url 'accounts:password_change' %}" class="text-link"
+            >Change password <i class="bi bi-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="content-panel mb-4">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">Your visits</span>
+              <h2>Test-drive requests</h2>
+            </div>
+          </div>
+          {% for booking in bookings %}
+          <div class="activity-row">
+            <div>
+              <strong>{{ booking.vehicle.display_title }}</strong
+              ><span>{{ booking.preferred_date }} at {{ booking.preferred_time|time:"g:i A" }}</span>
+            </div>
+            <span class="status-pill status-{{ booking.status }}">{{ booking.get_status_display }}</span>
+          </div>
+          {% empty %}
+          <p class="muted">
+            No test drives booked yet. <a href="{% url 'vehicles:inventory' %}">Explore the inventory.</a>
+          </p>
+          {% endfor %}
+        </div>
+        <div class="content-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">In touch</span>
+              <h2>Your enquiries</h2>
+            </div>
+          </div>
+          {% for inquiry in inquiries %}
+          <div class="activity-row">
+            <div>
+              <strong>{{ inquiry.subject }}</strong
+              ><span
+                >{% if inquiry.vehicle %}{{ inquiry.vehicle.display_title }} ·
+                {% endif %}{{ inquiry.created_at|date:"M j, Y" }}</span
+              >
+            </div>
+            <span class="status-pill status-{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
+          </div>
+          {% empty %}
+          <p class="muted">No enquiries sent yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

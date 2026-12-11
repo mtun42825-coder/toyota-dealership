@@ -1,0 +1,119 @@
+{% extends 'base.html' %}{% block title %}Staff dashboard |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="dashboard-page">
+  <div class="container-xl">
+    <div class="dashboard-title">
+      <div>
+        <span class="eyebrow">Staff workspace</span>
+        <h1>Business overview</h1>
+        <p>Live activity from your dealership database.</p>
+      </div>
+      <a class="btn btn-outline-dark" href="{% url 'admin:index' %}"
+        ><i class="bi bi-sliders me-2"></i>Manage website</a
+      >
+    </div>
+    <div class="row g-3 stats-grid">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-car-front"></i><span>Total vehicles</span
+          ><strong>{{ stats.vehicles }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-check-circle"></i><span>Available</span
+          ><strong>{{ stats.available }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-clock"></i><span>Reserved</span><strong>{{ stats.reserved }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-cash-coin"></i><span>Sold</span><strong>{{ stats.sold }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-people"></i><span>Customers</span><strong>{{ stats.customers }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-calendar-check"></i><span>Total bookings</span
+          ><strong>{{ stats.bookings }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card alert-stat">
+          <i class="bi bi-hourglass-split"></i><span>Pending bookings</span
+          ><strong>{{ stats.pending_bookings }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card alert-stat">
+          <i class="bi bi-chat-left-text"></i><span>New inquiries</span
+          ><strong>{{ stats.new_inquiries }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-shortcuts">
+      <a href="{% url 'admin:vehicles_vehicle_add' %}"
+        ><i class="bi bi-plus-circle"></i
+        ><span><strong>Add vehicle</strong><small>Update your inventory</small></span></a
+      ><a href="{% url 'dashboard:bookings' %}"
+        ><i class="bi bi-calendar2-week"></i
+        ><span><strong>Review bookings</strong><small>Confirm test-drive requests</small></span></a
+      ><a href="{% url 'dashboard:inquiries' %}"
+        ><i class="bi bi-chat-left-dots"></i
+        ><span><strong>Review inquiries</strong><small>Follow up with customers</small></span></a
+      ><a href="{% url 'dashboard:reports' %}"
+        ><i class="bi bi-file-earmark-bar-graph"></i
+        ><span><strong>Reports & exports</strong><small>Download business reports</small></span></a
+      ><a href="{% url 'admin:core_dealershipsettings_changelist' %}"
+        ><i class="bi bi-gear"></i
+        ><span><strong>Site content</strong><small>Contact, FAQs and testimonials</small></span></a
+      >
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-6">
+        <div class="content-panel">
+          <div class="panel-title">
+            <h2>Recent bookings</h2>
+            <a href="{% url 'dashboard:bookings' %}">View all</a>
+          </div>
+          {% for booking in bookings %}
+          <div class="activity-row">
+            <div>
+              <strong>{{ booking.customer_name }}</strong
+              ><span>{{ booking.vehicle.display_title }} · {{ booking.preferred_date }}</span>
+            </div>
+            <span class="status-pill status-{{ booking.status }}">{{ booking.get_status_display }}</span>
+          </div>
+          {% empty %}
+          <p class="muted">No test-drive requests yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="content-panel">
+          <div class="panel-title">
+            <h2>Recent inquiries</h2>
+            <a href="{% url 'dashboard:inquiries' %}">View all</a>
+          </div>
+          {% for inquiry in inquiries %}
+          <div class="activity-row">
+            <div><strong>{{ inquiry.customer_name }}</strong><span>{{ inquiry.subject }}</span></div>
+            <span class="status-pill status-{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
+          </div>
+          {% empty %}
+          <p class="muted">No inquiries yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

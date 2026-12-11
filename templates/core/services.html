@@ -1,0 +1,71 @@
+{% extends 'base.html' %}{% block title %}Services |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Your journey, supported</span>
+    <h1>Support that goes<br />beyond the sale.</h1>
+    <p>Practical help and clear guidance for every step of finding your Toyota.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="row g-4 service-grid">
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <span>01</span><i class="bi bi-chat-square-text"></i>
+          <h2>Personal guidance</h2>
+          <p>
+            Tell us how you drive, what you need and what matters. We’ll help you explore the
+            vehicles that fit.
+          </p>
+          <a href="{% url 'core:contact' %}">Talk with our team <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <span>02</span><i class="bi bi-car-front"></i>
+          <h2>Test drives</h2>
+          <p>
+            Request a convenient date and time to experience a vehicle in person. We’ll follow up to
+            confirm availability.
+          </p>
+          <a href="{% url 'vehicles:inventory' %}">Browse vehicles <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <span>03</span><i class="bi bi-calculator"></i>
+          <h2>Finance estimates</h2>
+          <p>
+            Use our simple calculator to explore indicative payments, then discuss actual terms with
+            your lender.
+          </p>
+          <a href="{% url 'core:finance' %}">Open calculator <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <span>04</span><i class="bi bi-clipboard-check"></i>
+          <h2>Vehicle information</h2>
+          <p>
+            Ask us for details about a vehicle’s listed condition, features, availability and
+            specifications.
+          </p>
+          <a href="{% url 'core:contact' %}">Ask a question <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <span>05</span><i class="bi bi-wrench-adjustable"></i>
+          <h2>Aftercare conversations</h2>
+          <p>
+            We’re available to help point you toward practical support for ownership and maintenance
+            questions.
+          </p>
+          <a href="{% url 'core:contact' %}">Get in touch <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

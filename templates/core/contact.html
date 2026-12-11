@@ -1,0 +1,67 @@
+{% extends 'base.html' %}{% block title %}Contact
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Let’s talk</span>
+    <h1>Good conversations<br />start here.</h1>
+    <p>Tell us what you’re looking for, ask a question, or simply say hello.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-5 contact-details">
+        <span class="eyebrow">Come by or call</span>
+        <h2>We’re here to help.</h2>
+        <div class="contact-item">
+          <i class="bi bi-geo-alt"></i>
+          <div><strong>Visit us</strong><span>{{ site_settings.address }}</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-telephone"></i>
+          <div>
+            <strong>Call us</strong><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-envelope"></i>
+          <div>
+            <strong>Email us</strong
+            ><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-clock"></i>
+          <div><strong>Opening hours</strong><span>{{ site_settings.business_hours }}</span></div>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Map showing {{ site_settings.address }}"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1042.3802387008016!2d96.1428296459662!3d16.857720934492487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c195fc67d5f841%3A0xe15834b4b21fefe9!2sMo%20Asia%20Company%20Limited!5e1!3m2!1sen!2smm!4v1796961918381!5m2!1sen!2smm" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="content-panel form-panel">
+          <span class="eyebrow">Send a message</span>
+          <h2>How can we help?</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}{% for field in form %}
+            <div class="form-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label
+              >{{ field }}{% for error in field.errors %}<small class="field-error"
+                >{{ error }}</small
+              >{% endfor %}
+            </div>
+            {% endfor %}<button class="btn btn-red btn-lg mt-2">
+              Send message <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,261 @@
+{% extends 'base.html' %}{% load static %}{% block title %}{{ site_settings.business_name }} — Find your
+perfect Toyota{% endblock %} {% block content %}
+<section class="hero">
+  <div class="hero-image"></div>
+  <div class="container-xl hero-content">
+    <div class="hero-copy">
+      <span class="eyebrow light">A better way to buy</span>
+      <h1>{{ site_settings.hero_headline }}</h1>
+      <p>{{ site_settings.hero_description }}</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="{% url 'vehicles:inventory' %}" class="btn btn-red btn-lg"
+          >Explore inventory <i class="bi bi-arrow-up-right ms-2"></i></a
+        ><a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg">Our approach</a>
+      </div>
+    </div>
+    <div class="hero-caption">
+      <span class="caption-line"></span><span>Made for the road ahead</span>
+    </div>
+  </div>
+</section>
+<section class="trust-strip">
+  <div class="container-xl row g-3 mx-auto">
+    <div class="col-6 col-lg-3">
+      <i class="bi bi-shield-check"></i><span>Carefully selected cars</span>
+    </div>
+    <div class="col-6 col-lg-3">
+      <i class="bi bi-chat-square-heart"></i><span>Honest, personal advice</span>
+    </div>
+    <div class="col-6 col-lg-3"><i class="bi bi-tools"></i><span>Support after purchase</span></div>
+    <div class="col-6 col-lg-3">
+      <i class="bi bi-car-front"></i><span>{{ inventory_count }} cars available</span>
+    </div>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Hand-picked for you</span>
+        <h2>Featured vehicles</h2>
+        <p>Thoughtful choices, ready for their next chapter.</p>
+      </div>
+      <a class="text-link" href="{% url 'vehicles:inventory' %}"
+        >View all cars <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="row g-4">
+      {% for vehicle in featured_vehicles %}
+      <div class="col-md-6 col-lg-3">{% include 'vehicles/_card.html' with vehicle=vehicle %}</div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-state">
+          <i class="bi bi-car-front"></i>
+          <h3>New arrivals are on the way</h3>
+          <p>Our team is preparing the next collection. Check back soon.</p>
+          <a href="{% url 'vehicles:inventory' %}" class="btn btn-dark">Browse all vehicles</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="model-band">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow light">A Toyota for every journey</span>
+        <h2>Find your kind of drive</h2>
+      </div>
+      <a class="text-link light-link" href="{% url 'vehicles:inventory' %}"
+        >Explore all models <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="model-chips">
+      {% for model in popular_models %}<a href="{% url 'vehicles:inventory' %}?model={{ model|urlencode }}"
+        >{{ model }} <i class="bi bi-arrow-up-right"></i></a
+      >{% empty %}<span>Browse our growing selection of Toyota models.</span
+      >{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Just arrived</span>
+        <h2>Latest arrivals</h2>
+        <p>Take a first look at our newest additions.</p>
+      </div>
+      <a class="text-link" href="{% url 'vehicles:inventory' %}?sort=newest"
+        >See latest arrivals <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="row g-4">
+      {% for vehicle in latest_vehicles %}
+      <div class="col-md-6 col-lg-3">{% include 'vehicles/_card.html' with vehicle=vehicle %}</div>
+      {% empty %}
+      <div class="col-12"><p class="muted">The latest arrivals will appear here.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if recently_viewed %}
+<section class="section-pad pt-0">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Pick up where you left off</span>
+        <h2>Recently viewed</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for vehicle in recently_viewed %}
+      <div class="col-md-6 col-lg-3">{% include 'vehicles/_card.html' with vehicle=vehicle %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+<section class="story-band">
+  <div class="container-xl row align-items-center g-5 mx-auto">
+    <div class="col-lg-6">
+      <div class="story-photo">
+        <img
+          src="{% static 'images/showroom-detail.webp' %}"
+          alt="Toyota vehicle in a modern showroom"
+          loading="lazy"
+        />
+        <div class="story-photo-overlay">
+          <span>Our promise</span><strong>Clarity at every turn.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 story-copy">
+      <span class="eyebrow">A more personal experience</span>
+      <h2>Good cars.<br />Good people.<br /><em>No surprises.</em></h2>
+      <p>
+        Buying a car should feel exciting, not complicated. We take the time to understand what
+        matters to you, share the details openly, and help you find a Toyota that fits your life.
+      </p>
+      <a href="{% url 'core:about' %}" class="btn btn-outline-dark mt-2"
+        >Get to know us <i class="bi bi-arrow-right ms-2"></i
+      ></a>
+    </div>
+  </div>
+</section>
+<section class="section-pad service-preview">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">More than the keys</span>
+        <h2>Here for the whole journey</h2>
+      </div>
+      <a class="text-link" href="{% url 'core:services' %}"
+        >Discover our services <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="service-card">
+          <span>01</span><i class="bi bi-search"></i>
+          <h3>A considered selection</h3>
+          <p>Useful guidance and transparent details to help you choose with confidence.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <span>02</span><i class="bi bi-calculator"></i>
+          <h3>Finance planning</h3>
+          <p>Explore indicative monthly payments and discuss options with our team.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <span>03</span><i class="bi bi-wrench-adjustable"></i>
+          <h3>Aftercare support</h3>
+          <p>Practical help with servicing, upkeep, and questions after you drive away.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% if testimonials %}
+<section class="testimonial-band">
+  <div class="container-xl">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow light">Kind words</span>
+        <h2>Good journeys start here</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for item in testimonials %}
+      <div class="col-md-4">
+        <article class="quote-card">
+          <div class="stars">★★★★★ <span>({{ item.rating }}/5)</span></div>
+          <blockquote>“{{ item.quote }}”</blockquote>
+          <p class="quote-author">
+            {{ item.customer_name }}{% if item.location %}<span> · {{ item.location }}</span
+            >{% endif %}
+          </p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %} {% if faqs %}
+<section class="section-pad">
+  <div class="container-xl faq-layout">
+    <div>
+      <span class="eyebrow">A few helpful answers</span>
+      <h2>Frequently asked<br />questions</h2>
+      <p>Still have a question? We’re happy to help.</p>
+      <a href="{% url 'core:contact' %}" class="text-link"
+        >Talk to our team <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="accordion faq-accordion" id="faqList">
+      {% for faq in faqs %}
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq{{ faq.pk }}"
+          >
+            {{ faq.question }}
+          </button>
+        </h3>
+        <div
+          id="faq{{ faq.pk }}"
+          class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+          data-bs-parent="#faqList"
+        >
+          <div class="accordion-body">{{ faq.answer|linebreaksbr }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+<section class="cta-band">
+  <div
+    class="container-xl d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4"
+  >
+    <div>
+      <span class="eyebrow light">Your next chapter</span>
+      <h2>Let’s find the one.</h2>
+      <p>Explore the collection or talk with someone from our team.</p>
+    </div>
+    <div class="d-flex gap-3 flex-wrap">
+      <a class="btn btn-light btn-lg" href="{% url 'vehicles:inventory' %}"
+        >Browse cars <i class="bi bi-arrow-right ms-2"></i></a
+      ><a class="btn btn-outline-light btn-lg" href="{% url 'core:contact' %}">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

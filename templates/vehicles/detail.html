@@ -1,0 +1,421 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ vehicle.display_title }} | {{ site_settings.business_name }}
+{% endblock %}
+
+{% block meta_description %}
+    Explore details, features, price and specifications for the {{ vehicle.display_title }}.
+{% endblock %}
+
+{% block content %}
+
+<section class="section-pad detail-section">
+    <div class="container-xl">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-line">
+            <a href="{% url 'core:home' %}">Home</a>
+            <i class="bi bi-chevron-right"></i>
+            <a href="{% url 'vehicles:inventory' %}">Inventory</a>
+            <i class="bi bi-chevron-right"></i>
+            <span>{{ vehicle.display_title }}</span>
+        </div>
+
+        <div class="row g-5 mt-2">
+
+            <!-- Vehicle Images -->
+            <div class="col-lg-7">
+
+                <div class="detail-main-image">
+
+                    {% if vehicle.main_image %}
+                        <img
+                            id="mainVehicleImage"
+                            src="{{ vehicle.main_image.url }}"
+                            alt="{{ vehicle.display_title }}"
+                        />
+                    {% else %}
+                        <div class="vehicle-placeholder">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                    {% endif %}
+
+                    <span class="condition-pill">
+                        {{ vehicle.get_condition_display }}
+                    </span>
+
+                </div>
+
+                {% if vehicle.gallery_images.all %}
+                <div class="gallery-strip">
+
+                    {% if vehicle.main_image %}
+                    <button class="gallery-thumb active"
+                            type="button"
+                            data-image="{{ vehicle.main_image.url }}">
+
+                        <img src="{{ vehicle.main_image.url }}"
+                             alt="Main vehicle view" />
+
+                    </button>
+                    {% endif %}
+
+                    {% for image in vehicle.gallery_images.all %}
+
+                    <button class="gallery-thumb"
+                            type="button"
+                            data-image="{{ image.image.url }}">
+
+                        <img src="{{ image.image.url }}"
+                             alt="{{ image.alt_text|default:vehicle.display_title }}"
+                             loading="lazy" />
+
+                    </button>
+
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- Vehicle Information -->
+            <div class="col-lg-5 detail-sidebar">
+
+                <div class="eyebrow">
+                    {{ vehicle.year }} ·
+                    {{ vehicle.get_body_type_display }} ·
+                    {{ vehicle.get_availability_display }}
+                </div>
+
+                <h1>
+                    {{ vehicle.model_name }}
+
+                    {% if vehicle.variant %}
+                        <span>{{ vehicle.variant }}</span>
+                    {% endif %}
+                </h1>
+
+                <p class="detail-price">
+                    {{ site_settings.currency_symbol }}
+                    {{ vehicle.price|floatformat:0 }}
+
+                    <small>{{ site_settings.currency_code }}</small>
+                </p>
+
+                <p class="detail-intro">
+                    {{ vehicle.description|default:"A carefully selected Toyota, ready for its next journey. Get in touch to confirm the details and arrange a closer look."|linebreaksbr }}
+                </p>
+
+                <!-- Main Actions -->
+                <div class="detail-actions">
+
+                    <a class="btn btn-red btn-lg"
+                       href="{% url 'bookings:request' vehicle.slug %}">
+                        Book a test drive
+                    </a>
+
+                    <a class="btn btn-outline-dark btn-lg"
+                       href="{% url 'inquiries:vehicle_request' vehicle.slug %}">
+                        Request information
+                    </a>
+
+                </div>
+
+                <!-- Quick Specifications -->
+                <div class="detail-quick-specs">
+
+                    <div>
+                        <i class="bi bi-fuel-pump"></i>
+                        <span>Fuel</span>
+                        <strong>{{ vehicle.get_fuel_type_display }}</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-gear"></i>
+                        <span>Transmission</span>
+                        <strong>{{ vehicle.get_transmission_display }}</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Mileage</span>
+                        <strong>{{ vehicle.mileage_km|default:0|floatformat:0 }} km</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-palette"></i>
+                        <span>Color</span>
+                        <strong>{{ vehicle.color|default:"—" }}</strong>
+                    </div>
+
+                </div>
+
+                <!-- Secondary Actions -->
+                <div class="detail-actions secondary-actions">
+
+                    <form method="post"
+                          action="{% url 'vehicles:toggle_compare' vehicle.pk %}">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="next"
+                               value="{{ request.path }}" />
+
+                        <button class="btn btn-outline-dark" type="submit">
+                            <i class="bi bi-arrow-left-right me-2"></i>
+                            Add to compare
+                        </button>
+
+                    </form>
+
+                    {% if request.user.is_authenticated %}
+
+                    <form method="post"
+                          action="{% url 'vehicles:toggle_favorite' vehicle.pk %}">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="next"
+                               value="{{ request.path }}" />
+
+                        <button class="btn btn-outline-dark" type="submit">
+                            <i class="bi bi-heart me-2"></i>
+                            Save vehicle
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"
+                       class="btn btn-outline-dark">
+
+                        <i class="bi bi-heart me-2"></i>
+                        Save vehicle
+
+                    </a>
+
+                    {% endif %}
+
+                    <button id="shareVehicle"
+                            class="btn btn-link text-link"
+                            type="button">
+
+                        <i class="bi bi-share me-2"></i>
+                        Share
+
+                    </button>
+
+                </div>
+
+                <p class="disclaimer">
+                    Vehicle details and availability can change.
+                    Contact us to confirm current information.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Specifications -->
+        <section class="specification-block">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">At a glance</span>
+                    <h2>Specifications</h2>
+                </div>
+            </div>
+
+            <div class="spec-grid">
+
+                <div>
+                    <span>Model year</span>
+                    <strong>{{ vehicle.year }}</strong>
+                </div>
+
+                <div>
+                    <span>Variant / grade</span>
+                    <strong>{{ vehicle.variant|default:"—" }}</strong>
+                </div>
+
+                <div>
+                    <span>Condition</span>
+                    <strong>{{ vehicle.get_condition_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Availability</span>
+                    <strong>{{ vehicle.get_availability_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Engine capacity</span>
+                    <strong>
+                        {% if vehicle.engine_cc %}
+                            {{ vehicle.engine_cc }} cc
+                        {% else %}
+                            —
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Fuel type</span>
+                    <strong>{{ vehicle.get_fuel_type_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Transmission</span>
+                    <strong>{{ vehicle.get_transmission_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Mileage</span>
+                    <strong>{{ vehicle.mileage_km|default:0|floatformat:0 }} km</strong>
+                </div>
+
+                <div>
+                    <span>Body type</span>
+                    <strong>{{ vehicle.get_body_type_display }}</strong>
+                </div>
+
+                <div>
+                    <span>Seating</span>
+                    <strong>{{ vehicle.seating_capacity }} seats</strong>
+                </div>
+
+                <div>
+                    <span>Drive type</span>
+                    <strong>{{ vehicle.drive_type|default:"—" }}</strong>
+                </div>
+
+                <div>
+                    <span>Color</span>
+                    <strong>{{ vehicle.color|default:"—" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+        <section class="features-block">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Made for everyday</span>
+                    <h2>Features & equipment</h2>
+                </div>
+            </div>
+
+            <div class="feature-list">
+
+                {% for feature in vehicle.features.all %}
+
+                    <span>
+                        <i class="bi bi-check2-circle"></i>
+                        {{ feature.name }}
+                    </span>
+
+                {% empty %}
+
+                    <p>No additional features listed.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Related Vehicles -->
+        {% if related_vehicles %}
+
+        <section class="related-block">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">You may also like</span>
+                    <h2>Similar vehicles</h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                {% for vehicle in related_vehicles %}
+
+                    <div class="col-md-4">
+                        {% include 'vehicles/_card.html' with vehicle=vehicle %}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.querySelectorAll(".gallery-thumb").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        var img = document.getElementById("mainVehicleImage");
+
+        if (img) {
+            img.src = button.dataset.image;
+        }
+
+        document.querySelectorAll(".gallery-thumb").forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    });
+
+});
+
+
+var share = document.getElementById("shareVehicle");
+
+if (share) {
+
+    share.addEventListener("click", function() {
+
+        if (navigator.share) {
+
+            navigator.share({
+                title: document.title,
+                url: location.href
+            });
+
+        } else if (navigator.clipboard) {
+
+            navigator.clipboard.writeText(location.href);
+
+            share.innerHTML = '<i class="bi bi-check2 me-2"></i>Link copied';
+
+        }
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

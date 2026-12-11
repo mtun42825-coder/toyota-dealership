@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Page not found |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="empty-state error-page">
+  <span class="error-number">404</span>
+  <h1>Looks like this road ends here.</h1>
+  <p>The page you’re looking for may have moved or is no longer available.</p>
+  <a href="{% url 'core:home' %}" class="btn btn-red">Back to the homepage</a>
+</section>
+{% endblock %}

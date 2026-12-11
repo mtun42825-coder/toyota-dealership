@@ -1,0 +1,68 @@
+{% extends 'base.html' %}{% block title %}About us |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Independent Toyota specialists</span>
+    <h1>Good cars deserve<br />a good experience.</h1>
+    <p>{{ site_settings.tagline }}</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl story-content">
+    <div>
+      <span class="eyebrow">A little about us</span>
+      <h2>We believe buying a car can feel simple.</h2>
+    </div>
+    <div>
+      <p class="lead">
+        {{ site_settings.business_name }} is an independent dealership built around thoughtful service and
+        straightforward advice.
+      </p>
+      <p>
+        We help people explore Toyota vehicles at their own pace. That means clear information,
+        useful answers, and a team that listens before it recommends. From your first browse to your
+        first drive, our aim is to make every step feel considered.
+      </p>
+      <p>
+        We are an independent business and are not an official Toyota corporate website or an
+        authorized Toyota dealership. Vehicle availability, specifications and pricing should be
+        confirmed directly with our team.
+      </p>
+      <a href="{% url 'vehicles:inventory' %}" class="btn btn-red mt-3"
+        >Meet the collection <i class="bi bi-arrow-right ms-2"></i
+      ></a>
+    </div>
+  </div>
+</section>
+<section class="model-band">
+  <div class="container-xl row align-items-center mx-auto g-4">
+    <div class="col-md-4">
+      <span class="eyebrow light">What we value</span>
+      <h2>People first.<br />Always.</h2>
+    </div>
+    <div class="col-md-8 row g-3">
+      <div class="col-sm-4">
+        <div class="value-card">
+          <i class="bi bi-eye"></i>
+          <h3>Transparency</h3>
+          <p>Honest answers, clear terms, and no pressure.</p>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="value-card">
+          <i class="bi bi-heart"></i>
+          <h3>Care</h3>
+          <p>We pay attention to what matters in your day-to-day.</p>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="value-card">
+          <i class="bi bi-signpost-split"></i>
+          <h3>Guidance</h3>
+          <p>Thoughtful help before, during and after your purchase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

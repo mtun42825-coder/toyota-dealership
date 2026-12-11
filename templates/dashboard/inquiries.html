@@ -1,0 +1,88 @@
+{% extends 'base.html' %}{% block title %}Manage inquiries |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="dashboard-page">
+  <div class="container-xl">
+    <div class="dashboard-title">
+      <div>
+        <span class="eyebrow">Staff workspace</span>
+        <h1>Customer inquiries</h1>
+        <p>Review questions and update the follow-up status.</p>
+      </div>
+      <a href="{% url 'dashboard:index' %}" class="btn btn-outline-dark">Back to overview</a>
+    </div>
+    <div class="content-panel table-panel">
+      <div class="panel-title">
+        <h2>All inquiries</h2>
+        <form method="get">
+          <select name="status" onchange="this.form.submit()">
+            <option value="">All statuses</option>
+            {% for value,label in statuses %}
+            <option
+              value="{{ value }}"
+              {% if request.GET.status == value %}selected{% endif %}
+            >
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Subject / vehicle</th>
+              <th>Message</th>
+              <th>Received</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr>
+              <td>
+                <strong>{{ item.customer_name }}</strong><br /><a href="mailto:{{ item.email }}"
+                  >{{ item.email }}</a
+                >{% if item.phone %}<br /><a href="tel:{{ item.phone }}"
+                  >{{ item.phone }}</a
+                >{% endif %}
+              </td>
+              <td>
+                {{ item.subject }}{% if item.vehicle %}<br /><small
+                  >{{ item.vehicle.display_title }}</small
+                >{% endif %}
+              </td>
+              <td class="inquiry-message">{{ item.message|truncatechars:120 }}</td>
+              <td>{{ item.created_at|date:"M j, Y" }}</td>
+              <td>
+                <form method="post" action="{% url 'dashboard:update_inquiry' item.pk %}" class="status-form">
+                  {% csrf_token %}<input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.get_full_path }}"
+                  /><select name="status" aria-label="Update inquiry status">
+                    {% for value,label in statuses %}
+                    <option
+                      value="{{ value }}"
+                      {% if item.status == value %}selected{% endif %}
+                    >
+                      {{ label }}
+                    </option>
+                    {% endfor %}</select
+                  ><button class="btn btn-sm btn-dark">Save</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center py-5">No inquiries match this filter.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

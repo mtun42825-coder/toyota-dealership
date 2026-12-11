@@ -1,0 +1,139 @@
+{% extends 'base.html' %}{% block title %}Compare Toyota cars |
+{{ site_settings.business_name }}{% endblock %}{% block content %}
+<section class="page-hero">
+  <div class="container-xl">
+    <span class="eyebrow light">Choose with confidence</span>
+    <h1>Compare your shortlist.</h1>
+    <p>See the details side by side and focus on what matters most.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container-xl">
+    {% if vehicles %}
+    <div class="compare-toolbar">
+      <p>{{ vehicles|length }} of 3 vehicles selected</p>
+      <a href="{% url 'vehicles:inventory' %}" class="btn btn-red"
+        >Add another car <i class="bi bi-plus-lg ms-2"></i
+      ></a>
+    </div>
+    <div class="table-responsive comparison-table">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Compare</th>
+            {% for vehicle in vehicles %}
+            <th scope="col">
+              <div class="compare-car">
+                {% if vehicle.main_image %}<img
+                  src="{{ vehicle.main_image.url }}"
+                  alt="{{ vehicle.display_title }}"
+                />{% endif %}
+                <h2>{{ vehicle.display_title }}</h2>
+                <p class="vehicle-price">{{ site_settings.currency_symbol }} {{ vehicle.price|floatformat:0 }}</p>
+                <a class="btn btn-sm btn-dark" href="{% url 'vehicles:detail' vehicle.slug %}">View details</a>
+                <form method="post" action="{% url 'vehicles:toggle_compare' vehicle.pk %}" class="mt-2">
+                  {% csrf_token %}<input
+                    type="hidden"
+                    name="next"
+                    value="{% url 'vehicles:compare' %}"
+                  /><button class="btn btn-sm btn-outline-secondary">Remove</button>
+                </form>
+              </div>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for label in "Year,Condition,Availability,Engine capacity,Fuel,Transmission,Mileage,Body type,Seating,Drive type,Color,Key features"|make_list %}{% endfor %}
+          <tr>
+            <th>Model year</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.year }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Condition</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.get_condition_display }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Availability</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.get_availability_display }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Engine capacity</th>
+            {% for vehicle in vehicles %}
+            <td>
+              {% if vehicle.engine_cc %}{{ vehicle.engine_cc }}
+              cc{% else %}—{% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Fuel type</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.get_fuel_type_display }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Transmission</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.get_transmission_display }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Mileage</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.mileage_km|floatformat:0 }} km</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Body type</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.get_body_type_display }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Seating</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.seating_capacity }} seats</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Drive type</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.drive_type|default:"—" }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Color</th>
+            {% for vehicle in vehicles %}
+            <td>{{ vehicle.color|default:"—" }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th>Key features</th>
+            {% for vehicle in vehicles %}
+            <td>
+              {% for feature in vehicle.features.all %}{{ feature.name }}{% if not forloop.last %},
+              {% endif %}{% empty %}—{% endfor %}
+            </td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-arrow-left-right"></i>
+      <h2>Your comparison is ready when you are.</h2>
+      <p>Add up to three cars from the inventory to compare their specifications.</p>
+      <a href="{% url 'vehicles:inventory' %}" class="btn btn-red">Browse cars</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
