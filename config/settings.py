@@ -8,27 +8,28 @@ load_dotenv(BASE_DIR / ".env")
 import os
 import dj_database_url
 
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-development-key"
-)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
-DEBUG = os.environ.get("DEBUG", "False") == "True"
-
-ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS",
-    "localhost,127.0.0.1"
-).split(",")
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "Set DJANGO_SECRET_KEY environment variable."
+    )
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+ALLOWED_HOSTS = [
+    "toyota-dealership.onrender.com",
+    ".onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 if not DEBUG and SECRET_KEY == "dev-only-change-me-before-deployment":
     raise ImproperlyConfigured(
         "Set DJANGO_SECRET_KEY to a unique secret before disabling DEBUG."
     )
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
-    if origin.strip()
-]
 
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://toyota-dealership.onrender.com",
+]
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -59,6 +60,10 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
